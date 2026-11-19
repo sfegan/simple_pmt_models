@@ -62,7 +62,7 @@ def cascaded_pmt_spectrum(lambda_2K, lambda_1_hi, nstage, npmf, lambda_0=None,
         if non-zero. The value must be less than or equal to K-1. Interim
         rebinning can yield a significant reduction in computation by allowing
         "npmf" to be reduced (it can normally be reduced by a factor of
-        1/interim_rebin_nstage, if care is takem)
+        1/interim_rebin_factor, if care is takem)
 
     interim_rebin_factor : size of bins to apply in interim rebinning. Must be
         greater than 1.0 to have an effect.
