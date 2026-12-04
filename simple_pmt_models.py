@@ -245,8 +245,8 @@ class CascadedPMT:
             x = np.arange(len(p))
 
         norm = np.sum(p)
-        gain = np.dot(x,p)
-        sigma = np.sqrt(np.dot((x-gain)**2,p))
+        gain = np.dot(x,p)/norm
+        sigma = np.sqrt(np.dot((x-gain)**2,p))/norm
         return gain, sigma/gain
 
     def __call__(self, *args, **kwargs):
