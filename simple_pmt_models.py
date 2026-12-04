@@ -222,6 +222,33 @@ class CascadedPMT:
 
         return p
 
+    def gain_and_resolution(self, p):
+        """Calculate the gain and resolution of the PMT from the output spectrum.
+
+        Parameters
+        ----------
+        p : array_like
+            Output spectrum of the PMT, as returned by `spectrum()`
+
+        Returns
+        -------
+        gain : float
+            Gain of the PMT, in electrons per photo-electron
+
+        resolution : float
+            Resolution of the PMT, defined as sigma / mu, where mu is the mean
+            and sigma is the standard deviation of the output spectrum.
+        """
+        if (self.electrons_per_dc is not None and self.electrons_per_dc > 1.0) or self.interim_rebin_factor > 1.0:
+            x = np.arange(0.5,len(p))
+        else:
+            x = np.arange(len(p))
+
+        norm = np.sum(p)
+        gain = np.dot(x,p)
+        sigma = np.sqrt(np.dot((x-gain)**2,p))
+        return gain, sigma/gain
+
     def __call__(self, *args, **kwargs):
         return self.spectrum(*args, **kwargs)
 
